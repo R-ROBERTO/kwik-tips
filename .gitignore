@@ -1,0 +1,15 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+venv/
+data/raw/
+data/processed/
+models/*.pkl
+models/*.json
+predictions/predictions.json
+predictions/history.db
+logs/
+.DS_Store
+Thumbs.db
+src/data/

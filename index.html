@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kwik Tips</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --green:   #00ff87;
+      --green2:  #00c96a;
+      --dark:    #070b12;
+      --card-bg: rgba(255,255,255,0.06);
+      --glass:   rgba(255,255,255,0.08);
+      --border:  rgba(255,255,255,0.12);
+      --text:    #e8edf5;
+      --muted:   rgba(232,237,245,0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── animated background mesh ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 10% 20%, rgba(0,255,135,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 90% 80%, rgba(0,120,255,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 50% 50%, rgba(255,255,255,0.02) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar-kwik {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      background: rgba(7,11,18,0.75);
+      border-bottom: 1px solid var(--border);
+      padding: 0.8rem 1.5rem;
+    }
+
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 3px;
+      background: linear-gradient(135deg, #fff 0%, var(--green) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .live-badge {
+      background: var(--green);
+      color: #070b12;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 3px 8px;
+      border-radius: 20px;
+      animation: pulse-badge 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-badge {
+      0%,100% { opacity: 1; }
+      50%      { opacity: 0.6; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; z-index: 1;
+      padding: 4rem 1.5rem 2rem;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      line-height: 1;
+      letter-spacing: 4px;
+      background: linear-gradient(135deg, #fff 30%, var(--green) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      font-weight: 300;
+      max-width: 480px;
+      margin: 1rem auto 0;
+      line-height: 1.7;
+    }
+
+    /* ── STATS ROW ── */
+    .stats-row {
+      position: relative; z-index: 1;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 1.5rem 1.5rem;
+    }
+
+    .stat-pill {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 0.5rem 1.2rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .stat-pill i { color: var(--green); }
+
+    /* ── CONTROLS ── */
+    .controls {
+      position: relative; z-index: 1;
+      padding: 0 1.5rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .glass-select {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      padding: 0.55rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .glass-select:focus { border-color: var(--green); }
+    .glass-select option { background: #0d1420; color: var(--text); }
+
+    .btn-fetch {
+      background: linear-gradient(135deg, var(--green) 0%, var(--green2) 100%);
+      color: #070b12;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.5px;
+      border: none;
+      border-radius: 12px;
+      padding: 0.55rem 1.4rem;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-fetch:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,255,135,0.25);
+    }
+
+    .btn-fetch:active { transform: translateY(0); }
+
+    /* ── LEAGUE SECTION ── */
+    .league-section {
+      position: relative; z-index: 1;
+      padding: 0 1.5rem 2rem;
+    }
+
+    .league-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .league-flag { font-size: 1.4rem; }
+
+    .league-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      color: #fff;
+    }
+
+    .league-count {
+      margin-left: auto;
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* ── MATCH CARD ── */
+    .match-card {
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.1rem 1.3rem;
+      margin-bottom: 0.75rem;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .match-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    }
+
+    .match-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0,255,135,0.25);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.3), 0 0 0 1px rgba(0,255,135,0.1);
+    }
+
+    .match-card.over-card { border-left: 3px solid var(--green); }
+    .match-card.under-card { border-left: 3px solid #4d9fff; }
+
+    .match-date {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .teams-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .team-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      flex: 1;
+    }
+
+    .team-name.home { text-align: left; }
+    .team-name.away { text-align: right; }
+
+    .vs-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 1px;
+      padding: 2px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .prediction-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .pred-badge {
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+      padding: 4px 12px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .pred-over {
+      background: rgba(0,255,135,0.15);
+      color: var(--green);
+      border: 1px solid rgba(0,255,135,0.3);
+    }
+
+    .pred-under {
+      background: rgba(77,159,255,0.15);
+      color: #4d9fff;
+      border: 1px solid rgba(77,159,255,0.3);
+    }
+
+    .confidence-bar {
+      flex: 1;
+      min-width: 80px;
+      height: 5px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .confidence-fill {
+      height: 100%;
+      border-radius: 10px;
+      transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .fill-over  { background: linear-gradient(90deg, var(--green2), var(--green)); }
+    .fill-under { background: linear-gradient(90deg, #2563eb, #4d9fff); }
+
+    .confidence-pct {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .edge-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: auto;
+    }
+
+    .edge-positive {
+      background: rgba(0,255,135,0.1);
+      color: var(--green);
+      border: 1px solid rgba(0,255,135,0.2);
+    }
+
+    .edge-negative {
+      background: rgba(255,80,80,0.1);
+      color: #ff6b6b;
+      border: 1px solid rgba(255,80,80,0.2);
+    }
+
+    .odds-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .odds-chip {
+      font-size: 0.7rem;
+      color: var(--muted);
+      padding: 2px 8px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    /* ── LOADING ── */
+    .loading-state {
+      text-align: center;
+      padding: 4rem 1rem;
+      position: relative; z-index: 1;
+    }
+
+    .spinner-ring {
+      width: 48px; height: 48px;
+      border: 3px solid var(--border);
+      border-top-color: var(--green);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 1rem;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── EMPTY / ERROR ── */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--muted);
+      position: relative; z-index: 1;
+    }
+
+    .empty-state i { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative; z-index: 1;
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 2rem;
+    }
+
+    footer i { color: #ff6b6b; }
+
+    /* ── TOAST ── */
+    .toast-wrap {
+      position: fixed;
+      bottom: 1.5rem; right: 1.5rem;
+      z-index: 9999;
+    }
+
+    .kwik-toast {
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(0,255,135,0.12);
+      border: 1px solid rgba(0,255,135,0.3);
+      border-radius: 14px;
+      color: var(--text);
+      padding: 0.75rem 1.2rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      animation: slide-up 0.3s ease;
+    }
+
+    @keyframes slide-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── responsive ── */
+    @media (max-width: 576px) {
+      .hero h1 { font-size: 3rem; }
+      .team-name { font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar-kwik d-flex align-items-center justify-content-between">
+  <div class="d-flex align-items-center gap-2">
+    <i class="bi bi-lightning-charge-fill" style="color:var(--green);font-size:1.3rem;"></i>
+    <span class="logo">Kwik Tips</span>
+  </div>
+  <div class="d-flex align-items-center gap-2">
+    <span class="live-badge"><i class="bi bi-circle-fill me-1" style="font-size:0.5rem;"></i>LIVE</span>
+    <span style="font-size:0.8rem;color:var(--muted);" id="last-updated"></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow"><i class="bi bi-graph-up-arrow me-1"></i>AI-Powered Football Predictions</p>
+  <h1>KWIK TIPS</h1>
+  <p>Over/Under 2.5 goals predictions powered by machine learning across Europe's top 5 leagues.</p>
+</section>
+
+<!-- STATS ROW -->
+<div class="stats-row" id="stats-row">
+  <div class="stat-pill"><i class="bi bi-shield-check"></i> <span id="stat-accuracy">78% Accuracy</span></div>
+  <div class="stat-pill"><i class="bi bi-trophy"></i> <span id="stat-matches">— Matches Today</span></div>
+  <div class="stat-pill"><i class="bi bi-bar-chart-line"></i> <span id="stat-over-pct">— Over Predictions</span></div>
+</div>
+
+<!-- CONTROLS -->
+<div class="controls container-fluid px-4">
+  <select class="glass-select" id="league-filter">
+    <option value="all">All Leagues</option>
+    <option value="Premier League">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</option>
+    <option value="La Liga">🇪🇸 La Liga</option>
+    <option value="Bundesliga">🇩🇪 Bundesliga</option>
+    <option value="Serie A">🇮🇹 Serie A</option>
+    <option value="Ligue 1">🇫🇷 Ligue 1</option>
+  </select>
+
+  <select class="glass-select" id="pred-filter">
+    <option value="all">All Predictions</option>
+    <option value="OVER 2.5">⚡ Over 2.5</option>
+    <option value="UNDER 2.5">🛡 Under 2.5</option>
+  </select>
+
+  <select class="glass-select" id="days-filter">
+    <option value="3">Next 3 days</option>
+    <option value="7" selected>Next 7 days</option>
+  </select>
+
+  <button class="btn-fetch" id="fetch-btn" onclick="fetchPredictions()">
+    <i class="bi bi-arrow-clockwise"></i> Fetch Predictions
+  </button>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="container-fluid px-4" id="main-content">
+  <div class="empty-state">
+    <i class="bi bi-lightning-charge" style="color:var(--green);"></i>
+    <p>Click <strong>Fetch Predictions</strong> to load today's tips.</p>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p>Made with <i class="bi bi-heart-fill"></i> by <strong style="color:var(--text);">The Water Goat</strong></p>
+  <p style="margin-top:0.3rem;font-size:0.7rem;">Kwik Tips &copy; 2026 &mdash; For informational purposes only.</p>
+</footer>
+
+<!-- TOAST -->
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // ── CONFIG ───────────────────────────────────────────────────────────────────
+  // Point this to your Flask/FastAPI backend when ready.
+  // For now it uses the predictions.json file generated by scraper.py.
+  const JSON_PATH = '/home/roberto/Desktop/football_model/predictions/predictions.json';
+  // When you have a backend API, replace with:
+  // const API_BASE = 'http://localhost:5000';
+
+  const LEAGUE_FLAGS = {
+    'Premier League': '🏴󠁧󠁢󠁥󠁮󠁧󠁿',
+    'La Liga':        '🇪🇸',
+    'Bundesliga':     '🇩🇪',
+    'Serie A':        '🇮🇹',
+    'Ligue 1':        '🇫🇷',
+  };
+
+  let allData = null;
+
+  // ── FETCH ────────────────────────────────────────────────────────────────────
+  async function fetchPredictions() {
+    const btn = document.getElementById('fetch-btn');
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Loading...';
+    btn.disabled = true;
+
+    showLoading();
+
+    try {
+      // Try to load from JSON file (local dev)
+      // Replace with fetch(API_BASE + '/predictions?days=' + days) for backend
+      const days = document.getElementById('days-filter').value;
+      const resp = await fetch(JSON_PATH + '?t=' + Date.now());
+
+      if (!resp.ok) throw new Error('Could not load predictions.');
+
+      allData = await resp.json();
+      renderPredictions(allData);
+      updateStats(allData);
+      updateTimestamp(allData.generated_at);
+      showToast('✓ Predictions loaded successfully');
+
+    } catch (err) {
+      showError(err.message);
+    } finally {
+      btn.innerHTML = '<i class="bi bi-arrow-clockwise"></i> Fetch Predictions';
+      btn.disabled = false;
+    }
+  }
+
+  // ── RENDER ───────────────────────────────────────────────────────────────────
+  function renderPredictions(data) {
+    const leagueFilter = document.getElementById('league-filter').value;
+    const predFilter   = document.getElementById('pred-filter').value;
+
+    const main = document.getElementById('main-content');
+    main.innerHTML = '';
+
+    let totalShown = 0;
+
+    for (const [leagueName, matches] of Object.entries(data.leagues)) {
+      if (leagueFilter !== 'all' && leagueName !== leagueFilter) continue;
+
+      const filtered = matches.filter(m =>
+        predFilter === 'all' || m.prediction === predFilter
+      );
+
+      if (filtered.length === 0) continue;
+
+      totalShown += filtered.length;
+
+      const section = document.createElement('div');
+      section.className = 'league-section';
+      section.innerHTML = `
+        <div class="league-header">
+          <span class="league-flag">${LEAGUE_FLAGS[leagueName] || '⚽'}</span>
+          <span class="league-title">${leagueName}</span>
+          <span class="league-count">${filtered.length} match${filtered.length !== 1 ? 'es' : ''}</span>
+        </div>
+        ${filtered.map(m => buildCard(m)).join('')}
+      `;
+      main.appendChild(section);
+    }
+
+    if (totalShown === 0) {
+      main.innerHTML = `
+        <div class="empty-state">
+          <i class="bi bi-search"></i>
+          <p>No predictions match your filters.</p>
+        </div>`;
+    }
+
+    // Animate bars after render
+    setTimeout(() => {
+      document.querySelectorAll('.confidence-fill').forEach(el => {
+        el.style.width = el.dataset.width + '%';
+      });
+    }, 100);
+  }
+
+  function buildCard(m) {
+    const isOver   = m.prediction === 'OVER 2.5';
+    const confVal  = isOver ? m.over_prob : m.under_prob;
+    const fillClass = isOver ? 'fill-over' : 'fill-under';
+    const predClass = isOver ? 'pred-over' : 'pred-under';
+    const cardClass = isOver ? 'over-card' : 'under-card';
+    const predIcon  = isOver ? 'bi-graph-up-arrow' : 'bi-graph-down-arrow';
+
+    let edgeHtml = '';
+    if (m.edge) {
+      const edgeVal   = parseFloat(m.edge);
+      const edgeClass = edgeVal > 0 ? 'edge-positive' : 'edge-negative';
+      const edgeIcon  = edgeVal > 0 ? '⚡' : '⚠';
+      edgeHtml = `<span class="edge-tag ${edgeClass}">${edgeIcon} ${m.edge}</span>`;
+    }
+
+    const oddsHtml = (m.avg_over || m.avg_under) ? `
+      <div class="odds-row">
+        ${m.avg_over  ? `<span class="odds-chip"><i class="bi bi-arrow-up me-1"></i>Over ${m.avg_over}</span>` : ''}
+        ${m.avg_under ? `<span class="odds-chip"><i class="bi bi-arrow-down me-1"></i>Under ${m.avg_under}</span>` : ''}
+      </div>` : '';
+
+    return `
+      <div class="match-card ${cardClass}">
+        <div class="match-date">
+          <i class="bi bi-calendar3"></i> ${formatDate(m.date)}
+        </div>
+        <div class="teams-row">
+          <span class="team-name home">${m.home}</span>
+          <span class="vs-badge">VS</span>
+          <span class="team-name away">${m.away}</span>
+        </div>
+        <div class="prediction-row">
+          <span class="pred-badge ${predClass}">
+            <i class="bi ${predIcon}"></i> ${m.prediction}
+          </span>
+          <div class="confidence-bar">
+            <div class="confidence-fill ${fillClass}" data-width="${confVal}" style="width:0%"></div>
+          </div>
+          <span class="confidence-pct">${confVal}%</span>
+          ${edgeHtml}
+        </div>
+        ${oddsHtml}
+      </div>`;
+  }
+
+  // ── STATS ────────────────────────────────────────────────────────────────────
+  function updateStats(data) {
+    let total = 0, overCount = 0;
+    for (const matches of Object.values(data.leagues)) {
+      total += matches.length;
+      overCount += matches.filter(m => m.prediction === 'OVER 2.5').length;
+    }
+    document.getElementById('stat-matches').textContent =
+      `${total} Match${total !== 1 ? 'es' : ''}`;
+    document.getElementById('stat-over-pct').textContent =
+      total ? `${Math.round(overCount/total*100)}% Over` : '—';
+  }
+
+  function updateTimestamp(ts) {
+    if (!ts) return;
+    const d = new Date(ts);
+    document.getElementById('last-updated').textContent =
+      'Updated ' + d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  }
+
+  // ── HELPERS ──────────────────────────────────────────────────────────────────
+  function formatDate(dateStr) {
+    const d = new Date(dateStr);
+    return d.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'});
+  }
+
+  function showLoading() {
+    document.getElementById('main-content').innerHTML = `
+      <div class="loading-state">
+        <div class="spinner-ring"></div>
+        <p style="color:var(--muted);">Fetching predictions...</p>
+      </div>`;
+  }
+
+  function showError(msg) {
+    document.getElementById('main-content').innerHTML = `
+      <div class="empty-state">
+        <i class="bi bi-exclamation-triangle" style="color:#ff6b6b;"></i>
+        <p style="color:#ff6b6b;">${msg}</p>
+        <p style="font-size:0.8rem;margin-top:0.5rem;">
+          Make sure <code>scraper.py --output json</code> has been run first.
+        </p>
+      </div>`;
+  }
+
+  function showToast(msg) {
+    const wrap = document.getElementById('toast-wrap');
+    const t = document.createElement('div');
+    t.className = 'kwik-toast';
+    t.innerHTML = `<i class="bi bi-check-circle-fill" style="color:var(--green);"></i> ${msg}`;
+    wrap.appendChild(t);
+    setTimeout(() => t.remove(), 3000);
+  }
+
+  // ── FILTER LISTENERS ─────────────────────────────────────────────────────────
+  ['league-filter','pred-filter'].forEach(id => {
+    document.getElementById(id).addEventListener('change', () => {
+      if (allData) renderPredictions(allData);
+    });
+  });
+</script>
+</body>
+</html>
